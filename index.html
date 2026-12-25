@@ -6,15 +6,16 @@
     <title>Zee_Z988 Store | Pro Digital Services & VPN</title>
     <style>
         :root {
-            --bg-dark: #060a13;
-            --card-bg: #0f172a;
-            --card-hover: #16223d;
-            --accent: #00e5ff;
+            --bg-dark: #06070a;
+            --card-bg: rgba(15, 19, 30, 0.72);
+            --card-hover: rgba(24, 30, 46, 0.88);
+            --accent: #f5b942;
+            --accent-soft: #00e5ff;
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #1e293b;
-            --warning-bg: rgba(245, 158, 11, 0.12);
-            --warning-border: rgba(245, 158, 11, 0.45);
+            --text-muted: #cbd5e1;
+            --border-color: rgba(245, 185, 66, 0.25);
+            --warning-bg: rgba(245, 158, 11, 0.16);
+            --warning-border: rgba(245, 158, 11, 0.5);
             --warning-text: #fbbf24;
         }
         * {
@@ -27,14 +28,31 @@
             background-color: var(--bg-dark);
             color: var(--text-main);
             line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+        .video-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 7, 10, 0.58);
+            z-index: -1;
         }
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 18px 6%;
-            background: rgba(6, 10, 19, 0.92);
-            backdrop-filter: blur(10px);
+            background: rgba(6, 7, 10, 0.72);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
@@ -52,7 +70,7 @@
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 600;
-            border: 1px solid rgba(0, 229, 255, 0.4);
+            border: 1px solid rgba(245, 185, 66, 0.5);
             padding: 7px 14px;
             border-radius: 8px;
             transition: all 0.25s;
@@ -64,15 +82,15 @@
         .hero {
             text-align: center;
             padding: 65px 6% 45px;
-            background: radial-gradient(circle at top, #0f2942 0%, var(--bg-dark) 70%);
         }
         .hero h1 {
             font-size: 2.4rem;
             font-weight: 800;
             margin-bottom: 12px;
-            background: linear-gradient(90deg, #ffffff, #00e5ff);
+            background: linear-gradient(90deg, #ffffff, #f5b942);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         }
         .hero p {
             color: var(--text-muted);
@@ -99,6 +117,7 @@
         }
         .product-card {
             background: var(--card-bg);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border-color);
             border-radius: 14px;
             padding: 18px 14px;
@@ -114,7 +133,7 @@
             background: var(--card-hover);
             border-color: var(--accent);
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 229, 255, 0.14);
+            box-shadow: 0 8px 24px rgba(245, 185, 66, 0.22);
         }
         .logo-frame {
             width: 76px;
@@ -125,7 +144,7 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 12px;
-            border: 1px solid rgba(148, 163, 184, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             background: #111827;
         }
         .logo-frame.light-bg { background: #f8fafc; }
@@ -152,7 +171,7 @@
             position: fixed;
             inset: 0;
             background: rgba(2, 6, 23, 0.82);
-            backdrop-filter: blur(6px);
+            backdrop-filter: blur(8px);
             z-index: 999;
             align-items: center;
             justify-content: center;
@@ -160,7 +179,7 @@
         }
         .modal-overlay.show { display: flex; }
         .modal-box {
-            background: #0d1526;
+            background: rgba(13, 17, 26, 0.95);
             border: 1px solid var(--accent);
             border-radius: 16px;
             width: 100%;
@@ -202,23 +221,23 @@
             color: var(--accent);
         }
         .plan-group {
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid var(--border-color);
+            background: rgba(20, 26, 40, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
             padding: 14px 16px;
             margin-bottom: 14px;
         }
         .plan-group h4 {
-            color: #38bdf8;
+            color: #f5b942;
             font-size: 1rem;
             margin-bottom: 8px;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 6px;
         }
         .plan-subhead {
             font-size: 0.85rem;
             font-weight: 700;
-            color: #fbbf24;
+            color: #38bdf8;
             margin: 10px 0 4px;
         }
         .price-row {
@@ -226,15 +245,15 @@
             justify-content: space-between;
             align-items: center;
             padding: 7px 0;
-            border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
             font-size: 0.92rem;
             gap: 10px;
         }
         .price-row:last-child { border-bottom: none; }
-        .price-tag { font-weight: 700; color: #00e5ff; white-space: nowrap; }
+        .price-tag { font-weight: 700; color: var(--accent-soft); white-space: nowrap; }
         .buy-box {
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px solid rgba(0, 229, 255, 0.35);
+            background: rgba(245, 185, 66, 0.08);
+            border: 1px solid rgba(245, 185, 66, 0.35);
             border-radius: 12px;
             padding: 14px;
             text-align: center;
@@ -269,6 +288,7 @@
         }
         .notice-card {
             background: var(--warning-bg);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--warning-border);
             border-radius: 14px;
             padding: 20px 22px;
@@ -277,7 +297,8 @@
         .notice-card p { color: #fef3c7; font-size: 0.94rem; margin-bottom: 8px; }
         .notice-card p:last-child { margin-bottom: 0; }
         .bottom-order {
-            background: var(--card-bg);
+            background: rgba(10, 13, 20, 0.78);
+            backdrop-filter: blur(10px);
             border-top: 1px solid var(--border-color);
             padding: 36px 6%;
             text-align: center;
@@ -287,7 +308,7 @@
         footer {
             text-align: center;
             padding: 18px;
-            background: #04070e;
+            background: rgba(4, 5, 8, 0.9);
             color: var(--text-muted);
             font-size: 0.85rem;
         }
@@ -298,6 +319,11 @@
     </style>
 </head>
 <body>
+
+    <video id="bg-video" autoplay muted loop playsinline>
+        <source src="bg.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
 
     <header>
         <div class="brand">Zee_Z988 <span>Store</span></div>
