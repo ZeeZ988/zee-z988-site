@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zee_Z988 Store | VPN & Pro Digital Services</title>
+    <title>Zee_Z988 Store | Pro Digital Services & VPN</title>
     <style>
         :root {
             --bg-dark: #060a13;
@@ -78,31 +78,8 @@
             color: var(--text-muted);
             font-size: 1rem;
             max-width: 620px;
-            margin: 0 auto 24px;
+            margin: 0 auto;
         }
-        .download-banner {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px solid rgba(0, 229, 255, 0.35);
-            padding: 12px 22px;
-            border-radius: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .download-banner span { font-size: 0.95rem; font-weight: 600; }
-        .btn-download {
-            background: var(--accent);
-            color: #000;
-            text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            transition: transform 0.2s, background 0.2s;
-        }
-        .btn-download:hover { background: #38bdf8; transform: translateY(-2px); }
         .container {
             max-width: 1150px;
             margin: 0 auto;
@@ -255,17 +232,6 @@
         }
         .price-row:last-child { border-bottom: none; }
         .price-tag { font-weight: 700; color: #00e5ff; white-space: nowrap; }
-        .modal-download {
-            display: block;
-            text-align: center;
-            background: linear-gradient(90deg, #00e5ff, #3b82f6);
-            color: #000;
-            font-weight: 800;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 16px;
-        }
         .buy-box {
             background: rgba(0, 229, 255, 0.08);
             border: 1px solid rgba(0, 229, 255, 0.35);
@@ -343,10 +309,6 @@
     <section class="hero">
         <h1>Welcome To My Zee_Z988 Store</h1>
         <p>VPN များနှင့် Official Pro Software များကို ယုံကြည်စိတ်ချစွာ ဝယ်ယူအသုံးပြုနိုင်ပါသည်</p>
-        <div class="download-banner">
-            <span>💻 Zee_Z988 VPN For Window Pc Only</span>
-            <a href="YOUR_GITHUB_RELEASE_DOWNLOAD_LINK_HERE" class="btn-download">⬇ Download VPN (.zip)</a>
-        </div>
     </section>
 
     <div class="container">
@@ -449,7 +411,6 @@
         ];
 
         const products = [
-            { name: "Zee_Z988 VPN", sub: "For Window Pc Only", logo: "zee-vpn.png", frameClass: "", downloadUrl: "YOUR_GITHUB_RELEASE_DOWNLOAD_LINK_HERE", groups: sharedVpnGroups },
             { name: "Happ VPN", sub: "Android, iOS, PC", logo: "HappVPN.png", frameClass: "", groups: sharedVpnGroups },
             { name: "Karing VPN", sub: "Android, iOS, PC", logo: "KaringVPN.png", frameClass: "", groups: sharedVpnGroups },
             { name: "Jump Jump VPN", sub: "Android, iOS, PC", logo: "JumpJumpVPN.png", frameClass: "light-bg contain", groups: [
@@ -532,10 +493,6 @@
             document.getElementById("modalSubtitle").textContent = p.sub;
 
             let html = "";
-            if (p.downloadUrl) {
-                html += `<a href="${p.downloadUrl}" class="modal-download">⬇ Download Zee_Z988 VPN (Windows PC)</a>`;
-            }
-
             p.groups.forEach(g => {
                 html += `<div class="plan-group"><h4>${g.title}</h4>`;
                 if (g.subgroups) {
